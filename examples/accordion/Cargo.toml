@@ -1,0 +1,15 @@
+[package]
+edition = "2024"
+name = "accordion"
+description = "Example to show a simple accordion."
+publish = false
+version = "0.4.0-preview0"
+
+[dependencies]
+anyhow.workspace = true
+gpui.workspace = true
+gpui-component = { workspace = true }
+rust-embed = { version = "8", features = ["interpolate-folder-path"] }
+
+[lints]
+workspace = true

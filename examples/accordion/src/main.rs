@@ -1,0 +1,44 @@
+use gpui::*;
+use gpui_component::{*, accordion::*};
+
+pub struct Example;
+
+impl Render for Example {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        div()
+            .v_flex()
+            .gap_2()
+            .size_full()
+            .items_center()
+            .justify_center()
+            .child("Hello, World!")
+            .child(
+                Accordion::new("my-accordion")
+                    .item(|item| item.title("Section 1").content("Content for section 1"))
+                    .item(|item| item.title("Section 2").content("Content for section 2"))
+                    .item(|item| item.title("Section 3").content("Content for section 3"))
+                    .item(|item| item.title("Section 4").content("Content for section 4")),
+            )
+    }
+}
+
+fn main() {
+    // println!("Hello, world!");
+    let app = Application::new();
+
+    app.run(move |cx| {
+        // This must be called before using any GPUI Component features.
+        gpui_component::init(cx);
+
+        cx.spawn(async move |cx| {
+            cx.open_window(WindowOptions::default(), |window, cx| {
+                let view = cx.new(|_| Example);
+                // This first level on the window, should be a Root.
+                cx.new(|cx| Root::new(view.into(), window, cx))
+            })?;
+
+            Ok::<_, anyhow::Error>(())
+        })
+        .detach();
+    });
+}

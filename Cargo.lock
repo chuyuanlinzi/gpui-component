@@ -3,6 +3,16 @@
 version = 4
 
 [[package]]
+name = "accordion"
+version = "0.4.0-preview0"
+dependencies = [
+ "anyhow",
+ "gpui",
+ "gpui-component",
+ "rust-embed",
+]
+
+[[package]]
 name = "addr2line"
 version = "0.24.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
